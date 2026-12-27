@@ -40,7 +40,7 @@ Older Claude Code: `claude plugin marketplace add 60stech/safe-skill-checker`
 then `claude plugin install safe-skill-checker@60stech`. Then ask:
 *"Check this skill folder with safe-skill-checker before I install it: `<path>`"*.
 
-### Muse (plugin marketplace)
+### Copilot (plugin marketplace)
 
 ```bash
 copilot plugin marketplace add 60stech/safe-skill-checker
