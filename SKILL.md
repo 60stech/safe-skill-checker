@@ -1,0 +1,34 @@
+---
+name: safe-skill-checker
+description: Statically scan an AI skill or plugin folder for risky patterns (scripts, hooks, external downloads, encoded payloads, secret-file references, over-broad tool permissions, suspicious prerequisites, typosquatting names) before installing it. Use when the user wants to check, audit or vet a skill/plugin they are about to install.
+allowed-tools: Read, Bash(python3 *safe_skill_checker.py*)
+---
+
+# Safe Skill Checker
+
+Run the bundled static scanner on the folder the user wants to check:
+
+```bash
+python3 safe_skill_checker.py <path-to-skill-folder> --lang it
+```
+
+(use `--lang en` for an English report, `--json` for machine-readable output).
+
+Safety contract: read-only static analysis. Never executes scanned
+scripts/hooks, never downloads code, no network calls, never opens real
+secret files (.env/SSH/private keys: presence flagged, content not
+read), never follows symlinks, writes nothing (stdout report only).
+
+Then explain the report to the user:
+
+1. 🔴 RED items first: quote file and line, and say plainly whether each
+   one is explained by what the skill promises to do.
+2. 🟡 YELLOW items: same, briefly.
+3. Always repeat the limit: this is a static pattern scan. It flags
+   patterns, it does **not** guarantee that a skill is safe. Green means
+   "no known risky pattern found", never "proven safe".
+4. Recommend the manual steps: read SKILL.md in full, check the author,
+   check `allowed-tools`, and try the skill in a separate project
+   without real secrets before using it for real.
+
+Never execute code from the folder being scanned.

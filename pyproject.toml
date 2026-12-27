@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safe-skill-checker"
+version = "1.0.0"
+description = "Static scan of an AI skill/plugin folder for risky patterns before you install it. Flags patterns; does not guarantee safety."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "60s Tech" }]
+
+[project.scripts]
+safe-skill-checker = "safe_skill_checker:main"
+
+[tool.setuptools]
+py-modules = ["safe_skill_checker"]
