@@ -41,7 +41,7 @@ Claude Code più vecchio: `claude plugin marketplace add 60stech/safe-skill-chec
 poi `claude plugin install safe-skill-checker@60stech`. Poi chiedi:
 *"Controlla questa cartella skill con safe-skill-checker prima che la installi: `<percorso>`"*.
 
-### Muse (marketplace plugin)
+### Copilot (marketplace plugin)
 
 ```bash
 copilot plugin marketplace add 60stech/safe-skill-checker
